@@ -1,0 +1,26 @@
+# Dependabot: además de las alertas de seguridad, propone las actualizaciones
+# normales de npm y de las GitHub Actions, agrupadas y una vez al mes para no
+# llenar el repo de PRs sueltos.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+    groups:
+      # Menores y parches juntos; las mayores llegan cada una en su PR.
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "ci"
+    groups:
+      actions:
+        patterns: ["*"]
